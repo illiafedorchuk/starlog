@@ -54,7 +54,11 @@ interface StarDotProps {
  * middle = "lighting up" entrance (variants from the parent)
  * inner  = the glowing dot with its own twinkle loop
  */
-const StarDot = memo(function StarDot({ star, state, reduceMotion }: StarDotProps) {
+const StarDot = memo(function StarDot({
+  star,
+  state,
+  reduceMotion,
+}: StarDotProps) {
   const color = MOOD_COLOR[star.mood];
 
   return (
@@ -105,24 +109,32 @@ function MoodLegend({ counts, selected, onToggle }: MoodLegendProps) {
       className="flex flex-wrap justify-center gap-2.5"
     >
       {MOODS.map((mood) => {
-        const color = MOOD_COLOR[mood];
+        const color = MOOD_COLOR[mood.id];
+
         return (
           <button
-            key={mood}
+            key={mood.id}
             type="button"
-            aria-pressed={selected === mood}
-            disabled={counts[mood] === 0}
-            onClick={() => onToggle(mood)}
+            aria-pressed={selected === mood.id}
+            disabled={counts[mood.id] === 0}
+            onClick={() => onToggle(mood.id)}
             style={{ "--mood": color } as CSSProperties}
             className="inline-flex items-center gap-2.5 rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 transition-colors duration-300 hover:border-white/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:cursor-not-allowed disabled:opacity-40 aria-pressed:border-[var(--mood)] aria-pressed:bg-white/10 aria-pressed:text-white"
           >
             <span
               aria-hidden
               className="h-2.5 w-2.5 rounded-full"
-              style={{ background: color, boxShadow: `0 0 10px ${color}` }}
+              style={{
+                background: color,
+                boxShadow: `0 0 10px ${color}`,
+              }}
             />
-            <span className="capitalize">{mood}</span>
-            <span className="tabular-nums text-white/40">{counts[mood]}</span>
+
+            <span className="capitalize">{mood.label}</span>
+
+            <span className="tabular-nums text-white/40">
+              {counts[mood.id]}
+            </span>
           </button>
         );
       })}
@@ -149,7 +161,7 @@ export function PreviewPage({ entries }: PreviewPageProps) {
   );
 
   const total = stars.length;
-  const moodsUsed = MOODS.filter((m) => counts[m] > 0).length;
+  const moodsUsed = MOODS.filter((mood) => counts[mood.id] > 0).length;
   const toggleMood = (mood: Mood) =>
     setSelectedMood((current) => (current === mood ? null : mood));
 
@@ -181,7 +193,11 @@ export function PreviewPage({ entries }: PreviewPageProps) {
         </motion.p>
 
         <motion.div variants={revealItem} className="mt-10">
-          <MoodLegend counts={counts} selected={selectedMood} onToggle={toggleMood} />
+          <MoodLegend
+            counts={counts}
+            selected={selectedMood}
+            onToggle={toggleMood}
+          />
         </motion.div>
 
         <motion.div variants={revealItem} className="mt-8 w-full">

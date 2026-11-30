@@ -13,11 +13,8 @@ export interface Star {
   delay: number;
 }
 
-const CHART_COLORS = 7;
-
-/** One color per mood, computed once. */
-export const MOOD_COLOR = Object.fromEntries(
-  MOODS.map((mood, i) => [mood, `var(--chart-${(i % CHART_COLORS) + 1})`]),
+export const MOOD_COLOR: Record<Mood, string> = Object.fromEntries(
+  MOODS.map(({ id, color }) => [id, color]),
 ) as Record<Mood, string>;
 
 // Tiny seeded PRNG: the same entry id always yields the same star.
@@ -62,7 +59,16 @@ export function toStar(entry: Entry): Star {
 }
 
 export function countByMood(stars: readonly Star[]): Record<Mood, number> {
-  const counts = Object.fromEntries(MOODS.map((m) => [m, 0])) as Record<Mood, number>;
-  for (const star of stars) counts[star.mood] += 1;
+  const counts = Object.fromEntries(MOODS.map(({ id }) => [id, 0])) as Record<
+    Mood,
+    number
+  >;
+
+  for (const star of stars) {
+    if (star.mood in counts) {
+      counts[star.mood] += 1;
+    }
+  }
+
   return counts;
 }

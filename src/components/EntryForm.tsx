@@ -16,7 +16,7 @@ export function EntryForm({
   resetAfterSubmit,
 }: EntryFormProps) {
   const [text, setText] = useState(initialText ?? "");
-  const [mood, setMood] = useState<Mood>(initialMood ?? "happy");
+  const [mood, setMood] = useState<Mood>(initialMood ?? "Happy");
 
   function handleSubmit() {
     onSubmit(text, mood);
@@ -24,7 +24,7 @@ export function EntryForm({
       return;
     }
     setText("");
-    setMood("happy");
+    setMood("Happy");
   }
 
   return (

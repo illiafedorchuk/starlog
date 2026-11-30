@@ -9,20 +9,12 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { revealContainer, revealItem } from "../../lib/motion";
 import { useDraft } from "../../hooks/useDraft";
+import { MOODS, type Mood } from "../../types";
 
+type MoodId = Mood;
 const MAX_LENGTH = 2000;
 const GLOW_FULL_AT = 160; // characters until the star is fully lit
 const DEFAULT_STAR = "#eaf2f6";
-
-const MOODS = [
-  { id: "calm", label: "Calm", color: "#66bfc0" },
-  { id: "joyful", label: "Joyful", color: "#eab05c" },
-  { id: "grateful", label: "Grateful", color: "#b3b98f" },
-  { id: "heavy", label: "Heavy", color: "#8b9cf0" },
-  { id: "restless", label: "Restless", color: "#e87f6b" },
-] as const;
-
-type MoodId = (typeof MOODS)[number]["id"];
 
 const PROMPTS = [
   "Today I…",
@@ -34,11 +26,6 @@ const PROMPTS = [
 export interface NewEntry {
   text: string;
   mood: MoodId | null;
-}
-
-interface StartNowProps {
-  /** Persist the entry. Reject to show an error and keep the draft. */
-  onCreateEntry: (entry: NewEntry) => Promise<void> | void;
 }
 
 type Status = "idle" | "submitting" | "error" | "done";
@@ -93,7 +80,7 @@ function GhostStar({
   );
 }
 
-export function StartNow({ onCreateEntry }: StartNowProps) {
+export function StartNow() {
   const [text, setText] = useDraft("starlog:first-entry");
   const [moodId, setMoodId] = useState<MoodId | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -121,8 +108,7 @@ export function StartNow({ onCreateEntry }: StartNowProps) {
     if (!canSubmit) return;
     setStatus("submitting");
     try {
-      await onCreateEntry({ text: trimmed, mood: moodId });
-      setText("");
+      await setText("");
       setStatus("done");
     } catch {
       setStatus("error"); // keep the draft so nothing is lost
