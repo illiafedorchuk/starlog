@@ -29,4 +29,4 @@ export const cardData = [
     color: "var(--chart-3)",
     sticker: "Compass"
   },
-] as const;
+];

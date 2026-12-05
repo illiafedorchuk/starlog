@@ -1,4 +1,5 @@
 import { memo, useId, useMemo, useState, type CSSProperties } from "react";
+import { cardData } from "../../assets/CardData"; 
 import {
   AnimatePresence,
   motion,
@@ -8,6 +9,7 @@ import {
 import { MOODS, type Entry, type Mood } from "../../types";
 import { revealContainer, revealItem } from "../../lib/motion";
 import { MOOD_COLOR, countByMood, toStar, type Star } from "../../lib/sky";
+import { mockEntries } from "../../assets/mock";
 
 type PreviewPageProps = {
   entries: Entry[];
@@ -144,12 +146,13 @@ function MoodLegend({ counts, selected, onToggle }: MoodLegendProps) {
 
 /* ---------- Section ---------- */
 
-export function PreviewPage({ entries }: PreviewPageProps) {
+export function PreviewPage() {
   const [selectedMood, setSelectedMood] = useState<Mood | null>(null);
   const reduceMotion = useReducedMotion() ?? false;
   const headingId = useId();
 
   // Derived, not stored: new entries show up, and positions never change.
+  const entries = mockEntries;
   const stars = useMemo(() => entries.map(toStar), [entries]);
   const counts = useMemo(() => countByMood(stars), [stars]);
   const constellation = useMemo(

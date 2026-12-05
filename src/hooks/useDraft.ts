@@ -1,4 +1,3 @@
-// src/hooks/useDraft.ts
 import { useEffect, useState } from "react";
 
 export function useDraft(key: string) {

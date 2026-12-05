@@ -1,25 +1,19 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainPage from "./pages/MainPage";
-import { EntriesProvider } from "./contexts/EntriesContext";
 import { NavBar } from "./components/NavBar/NavBar";
-import { SpaceFlight } from "./components/space/SpaceFlight";
-import { AnimatedBackground } from "./components/space/AnimatedBackground";
-
-
+import { SpaceFlight } from "./components/Space/SpaceFlight";
+import { AnimatedBackground } from "./components/Space/AnimatedBackground";
 
 function App() {
-
   return (
     <>
-      <NavBar/>
+      <NavBar />
       <SpaceFlight />
-      <AnimatedBackground/>
+      <AnimatedBackground />
       <BrowserRouter>
-        <EntriesProvider>
-          <Routes>
-            <Route path="/" element={<MainPage />} />
-          </Routes>
-        </EntriesProvider>
+        <Routes>
+          <Route path="/" element={<MainPage />} />
+        </Routes>
       </BrowserRouter>
     </>
   );

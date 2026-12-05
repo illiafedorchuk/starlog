@@ -1,8 +1,8 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { Star } from "lucide-react";
-import { InfoCard } from "../InfoCard";
-import { cardData } from "../InfoCardElements/CardData";
+import { InfoCard } from "./InfoCard";
+import { cardData } from "../../assets/CardData";
 import FirstCard from "../InfoCardElements/FirstCard";
 import SecondCard from "../InfoCardElements/SecondCard";
 import ThirdCard from "../InfoCardElements/ThirdCard";
