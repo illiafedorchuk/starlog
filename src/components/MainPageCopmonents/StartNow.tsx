@@ -133,7 +133,7 @@ export function StartNow() {
   };
 
   return (
-    <section className="relative flex min-h-dvh items-center justify-center overflow-x-clip px-6 py-24 md:px-16">
+    <section className="relative flex min-h-dvh items-center justify-center overflow-x-clip pb-10 px-6 md:px-16">
       {/* Soft dark halo so the starfield never competes with the text */}
       <div
         aria-hidden

@@ -1,5 +1,5 @@
 import useScroll from "../../hooks/useScroll";
-import nebula from "../../assets/nebula.jpg";
+import nebula from "../../assets/nebula2.png";
 
 export function AnimatedBackground() {
   const y = useScroll();

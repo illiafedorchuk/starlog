@@ -10,7 +10,6 @@ import { EASE, revealContainer, revealItem } from "../../lib/motion";
 
 const START_HREF = "#start";
 
-/** Each headline line rises from behind a mask, like text emerging from the planet. */
 const lineReveal: Variants = {
   hidden: { y: "110%" },
   visible: { y: 0, transition: { duration: 1.1, ease: EASE } },
@@ -20,7 +19,6 @@ export function WelcomeSection() {
   const ref = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
-  // Scroll-linked values bypass React state, so scrolling never re-renders.
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -63,7 +61,7 @@ export function WelcomeSection() {
           Starlog
         </motion.p>
 
-        <h1 className="mt-6 font-display text-[clamp(2.5rem,8vw,7rem)] font-light leading-[1.05] tracking-tight text-[#eaf2f6]">
+        <h1 className="mt-6 font-display text-[clamp(2.5rem,8vw,5rem)] font-light leading-[1.05] tracking-tight text-[#eaf2f6]">
           <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
             <motion.span variants={lineReveal} className="inline-block">
               Every thought —
@@ -81,9 +79,9 @@ export function WelcomeSection() {
 
         <motion.p
           variants={revealItem}
-          className="mt-8 max-w-xl text-balance text-lg leading-relaxed text-white/70 md:text-xl"
+          className="mt-8 max-w-m text-balance text-lg leading-relaxed text-white/70 md:text-l"
         >
-          Write short notes. AI senses the mood and the theme—and lights them
+          Write short notes. AI senses the mood and the theme—and lights <br/>them
           up in your own personal sky.
         </motion.p>
 
@@ -91,7 +89,7 @@ export function WelcomeSection() {
         <motion.div variants={revealItem} className="mt-12">
           <a
             href={START_HREF}
-            className="group inline-flex items-center gap-3 rounded-full bg-[var(--primary)] px-9 py-4 text-lg font-medium text-black transition-[transform,box-shadow] duration-300 hover:shadow-[0_0_40px_var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-safe:hover:scale-[1.04] motion-safe:active:scale-95"
+            className="group inline-flex items-center gap-3 rounded-full bg-[var(--primary)] px-6 py-3 text-m font-medium text-black transition-[transform,box-shadow] duration-300 hover:shadow-[0_0_40px_var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-safe:hover:scale-[1.04] motion-safe:active:scale-95"
           >
             Start now
             <svg
