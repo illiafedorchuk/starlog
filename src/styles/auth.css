@@ -1,0 +1,102 @@
+.auth-form {
+  background: rgba(10, 20, 21, 0.0008);
+  backdrop-filter: blur(4px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 35px rgba(100, 210, 206, 0.04);
+}
+
+.auth-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.auth-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  transition:
+    border-color 250ms,
+    box-shadow 250ms;
+}
+
+.auth-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.auth-input:focus {
+  border-color: rgba(100, 210, 206, 0.7);
+  box-shadow: 0 0 0 3px rgba(100, 210, 206, 0.08);
+}
+
+.auth-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 250ms ease;
+}
+
+.auth-social:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #fcae4b, #e8bd79 48%, #71c9b6);
+  color: #111820;
+  font-size: 12px;
+  font-weight: 700;
+  transition:
+    transform 250ms,
+    box-shadow 250ms;
+}
+
+.auth-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(252, 174, 75, 0.2);
+}
+
+.auth-form button:focus-visible {
+  outline: 2px solid #64d2ce;
+  outline-offset: 3px;
+}
+
+.auth-input,
+.auth-social,
+.auth-submit {
+  width: 100%;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}

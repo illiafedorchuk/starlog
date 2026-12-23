@@ -1,0 +1,119 @@
+/* =================================
+   STARLOG — AUTH ANIMATIONS
+================================= */
+
+/* Поява картки */
+.auth-form {
+  animation: card-materialize 1000ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center;
+  will-change: opacity, transform, filter;
+}
+
+@keyframes card-materialize {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.94);
+    filter: blur(14px);
+  }
+
+  55% {
+    opacity: 1;
+    filter: blur(2px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Плавне перемикання контенту */
+.auth-mode-content {
+  animation: content-arrive 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform, filter;
+}
+
+@keyframes content-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    filter: blur(5px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Поле підтвердження пароля */
+.auth-extra-field {
+  animation: field-materialize 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top;
+  overflow: hidden;
+}
+
+@keyframes field-materialize {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Перемикання активної вкладки */
+.auth-tab {
+  transition:
+    color 450ms ease,
+    background-color 450ms ease,
+    box-shadow 450ms ease,
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-tab:active {
+  transform: scale(0.97);
+}
+
+/* Плавна зміна розмірів картки */
+.auth-form {
+  transition:
+    height 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Соціальні кнопки */
+.auth-social,
+.auth-submit {
+  transition:
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms ease,
+    background-color 350ms ease;
+}
+
+.auth-social:hover,
+.auth-submit:hover {
+  transform: translateY(-2px);
+}
+
+/* Доступність */
+@media (prefers-reduced-motion: reduce) {
+  .auth-form,
+  .auth-mode-content,
+  .auth-extra-field,
+  .auth-tab,
+  .auth-social,
+  .auth-submit {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
