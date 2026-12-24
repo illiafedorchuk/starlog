@@ -67,6 +67,7 @@ export function PlanetSection() {
 
   return (
     <section
+      id="about"
       ref={ref}
       className="relative flex min-h-screen items-center overflow-x-clip bg-transparent px-6 md:px-16 lg:px-36 mb-20"
     >

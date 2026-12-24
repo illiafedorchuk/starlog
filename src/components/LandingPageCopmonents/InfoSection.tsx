@@ -46,7 +46,7 @@ export function InfoSection() {
   };
 
   return (
-    <section className="
+    <section id="how-it-works" className="
       relative w-full max-w-[1600px]
       mx-auto mb-16 sm:mb-20
       px-5 sm:px-8 md:px-10

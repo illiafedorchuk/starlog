@@ -8,11 +8,15 @@ import {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-interface NavBarProps {
-  onLogin?: () => void;
-}
+const LINKS = [
+  { label: "About", href: "/#about" },
+  { label: "How it works", href: "/#how-it-works" },
+];
 
-export function NavBar({ onLogin }: NavBarProps) {
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hero-lavender)]/70";
+
+export function NavBar() {
   const reduceMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
@@ -26,51 +30,60 @@ export function NavBar({ onLogin }: NavBarProps) {
       transition={{ duration: reduceMotion ? 0 : 0.8, ease: EASE }}
       className="fixed inset-x-0 top-0 z-50"
     >
-      {/* Gradient background */}
-
-      {/* Liquid glass gradient */}
-      <div className="absolute inset-0 pointer-events-none">
-        {/* Gradual blur */}
-        <div
-          className="absolute inset-0 backdrop-blur-xl"
-          style={{
-            maskImage: "linear-gradient(to top, transparent 0%, black 85%)",
-            WebkitMaskImage:
-              "linear-gradient(to top, transparent 0%, black 55%)",
-          }}
-        />
-
-        {/* Gradual tint */}
-        <div
-          className={`absolute inset-0 transition-opacity duration-500 ${
-            scrolled ? "opacity-100" : "opacity-80"
-          }`}
-          style={{
-            background:
-              "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.03) 25%, rgba(0,0,0,0.18) 60%, rgba(0,0,0,0.45) 100%)",
-          }}
-        />
-      </div>
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 backdrop-blur-xl transition-opacity duration-500 ${
+          scrolled ? "opacity-100" : "opacity-0"
+        }`}
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(8,11,24,0.7), rgba(8,11,24,0))",
+          maskImage: "linear-gradient(to bottom, #000 55%, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, #000 55%, transparent)",
+        }}
+      />
 
       <nav
         aria-label="Main"
-        className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-12"
+        className="relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-5 md:px-12"
       >
         <a
           href="/"
           aria-label="Starlog home"
-          className="rounded font-display text-base font-semibold tracking-[0.25em] text-[#eaf2f6] transition-opacity duration-300 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:text-lg"
+          className={`flex items-center gap-2.5 rounded-md text-[var(--hero-text)] transition-opacity duration-300 hover:opacity-80 ${focusRing}`}
         >
-          STARLOG
+          <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-[var(--hero-lavender)] drop-shadow-[0_0_8px_var(--hero-glow)]">
+            <path d="M12 1.5l2.2 7.3 7.3 2.2-7.3 2.2L12 20.5l-2.2-7.3L2.5 11l7.3-2.2z" />
+          </svg>
+          <span className="font-sans text-lg font-semibold tracking-tight">Starlog</span>
         </a>
 
-        <button
-          type="button"
-          onClick={onLogin}
-          className="cursor-pointer rounded-full px-5 py-1.5 text-sm font-medium text-white/75 transition-all duration-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 active:scale-95"
-        >
-          Login
-        </button>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <ul className="hidden items-center gap-1 md:flex">
+            {LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`rounded-full px-4 py-2 text-sm text-[var(--hero-muted)] transition-colors duration-300 hover:text-[var(--hero-text)] ${focusRing}`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="/auth"
+            className={`rounded-full px-4 py-2 text-sm text-[var(--hero-muted)] transition-colors duration-300 hover:text-[var(--hero-text)] ${focusRing}`}
+          >
+            Login
+          </a>
+          <a
+            href="/auth"
+            className={`rounded-full border border-[var(--hero-lavender)]/25 bg-[var(--hero-lavender)]/10 px-4 py-2 text-sm font-medium text-[var(--hero-text)] transition-colors duration-300 hover:border-[var(--hero-lavender)]/50 hover:bg-[var(--hero-lavender)]/20 ${focusRing}`}
+          >
+            Get started
+          </a>
+        </div>
       </nav>
     </motion.header>
   );
