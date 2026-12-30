@@ -1,6 +1,6 @@
 import { WelcomeSection } from "../components/LandingPageCopmonents/WelcomeSection";
 import { PlanetSection } from "../components/LandingPageCopmonents/PlanetSection";
-import { PreviewPage } from "../components/LandingPageCopmonents/PreviewPage";
+import { PreviewPage } from "../components/LandingPageCopmonents/PreviewSection";
 import { Footer } from "../components/LandingPageCopmonents/Footer";
 import { InfoSection } from "../components/LandingPageCopmonents/InfoSection";
 import { StartNow } from "../components/LandingPageCopmonents/StartNow";

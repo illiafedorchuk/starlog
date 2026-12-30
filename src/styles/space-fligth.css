@@ -1,0 +1,35 @@
+/* Provide a dark base even before the canvas or other background layers render. */
+html,
+body {
+  background-color: #05080e;
+  color: #f3f8fa;
+}
+body {
+  margin: 0;
+}
+#root {
+  min-height: 100dvh;
+}
+
+.space-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Dim only the background canvas on narrow screens. */
+@media (width < 768px) {
+  .space-flight {
+    opacity: 0.8;
+  }
+}
+
+/* Optional: darken other background layers on the workspace page. */
+@media (width < 768px) {
+  .main-page {
+    background-color: rgba(5, 8, 14, 0.28);
+  }
+}

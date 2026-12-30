@@ -22,8 +22,8 @@ export function InfoSection() {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.2,
-        delayChildren: shouldReduceMotion ? 0 : 0.1,
+        staggerChildren: shouldReduceMotion ? 0 : 0.15,
+        delayChildren: shouldReduceMotion ? 0 : 0.05,
       },
     },
   };
@@ -31,15 +31,13 @@ export function InfoSection() {
   const cardVariants = {
     hidden: {
       opacity: shouldReduceMotion ? 1 : 0,
-      y: shouldReduceMotion ? 0 : 40,
-      scale: shouldReduceMotion ? 1 : 0.97,
+      y: shouldReduceMotion ? 0 : 24,
     },
     visible: {
       opacity: 1,
       y: 0,
-      scale: 1,
       transition: {
-        duration: shouldReduceMotion ? 0 : 0.8,
+        duration: shouldReduceMotion ? 0 : 0.65,
         ease: [0.22, 1, 0.36, 1] as const,
       },
     },
@@ -47,23 +45,32 @@ export function InfoSection() {
 
   return (
     <section className="
-      relative w-full max-w-[1600px]
-      mx-auto mb-16 sm:mb-20
-      px-5 sm:px-8 md:px-10
-      lg:px-14 xl:px-20 2xl:px-36
+      relative w-full
+      max-w-[1600px]
+      mx-auto
+      mb-16 sm:mb-20
+      px-5 sm:px-8
+      lg:px-12
     ">
 
       {/* Header */}
       <div className="
-        flex flex-col gap-6
-        sm:flex-row sm:items-end
+        max-w-[1160px]
+        mx-auto
+        flex flex-col
+        gap-5
+        sm:flex-row
+        sm:items-end
         sm:justify-between
-        mb-10 sm:mb-14 lg:mb-20
+        mb-9 sm:mb-12
+        lg:mb-16
       ">
 
         <div>
-          {/* Eyebrow */}
-          <div className="flex items-center gap-3 mb-5">
+          <div className="
+            flex items-center
+            gap-3 mb-4
+          ">
             <Sparkles
               size={13}
               className="text-[var(--primary)]"
@@ -78,16 +85,20 @@ export function InfoSection() {
               FROM WORDS TO WORLDS
             </p>
 
-            <div className="w-10 h-px bg-white/20" />
+            <div className="
+              w-10 h-px
+              bg-white/20
+            " />
           </div>
 
-          {/* Main title */}
           <h2 className="
             font-display
             text-3xl sm:text-4xl
             md:text-5xl lg:text-6xl
-            font-light leading-[1.08]
-            text-white tracking-tight
+            font-light
+            leading-[1.08]
+            text-white
+            tracking-tight
           ">
             Your life,
 
@@ -103,7 +114,6 @@ export function InfoSection() {
           </h2>
         </div>
 
-        {/* Description */}
         <div className="
           max-w-xs
           sm:text-right
@@ -111,7 +121,8 @@ export function InfoSection() {
         ">
           <div className="
             hidden sm:flex
-            justify-end mb-3
+            justify-end
+            mb-3
             text-[var(--primary)]
           ">
             <Star size={13} />
@@ -129,22 +140,28 @@ export function InfoSection() {
             But every moment belongs in your universe.
           </p>
         </div>
+
       </div>
 
       {/* Cards */}
       <motion.div
         className="
-          grid grid-cols-1
+          grid
+          grid-cols-1
           md:grid-cols-2
-          lg:grid-cols-3
-          gap-5 sm:gap-6
+          xl:grid-cols-3
+          justify-items-center
+          items-stretch
+          gap-5 lg:gap-6
+          max-w-[1160px]
+          mx-auto
         "
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{
           once: true,
-          amount: 0.2,
+          amount: 0.15,
         }}
       >
         {cardData.map((item, index) => {
@@ -153,34 +170,26 @@ export function InfoSection() {
               item.card as keyof typeof cardComponents
             ];
 
+          const isLastTabletCard =
+            index === cardData.length - 1 &&
+            cardData.length % 2 !== 0;
+
           return (
             <motion.div
               key={item.id}
               variants={cardVariants}
-              whileHover={
-                shouldReduceMotion
-                  ? undefined
-                  : {
-                      y: -8,
-                      transition: {
-                        duration: 0.3,
-                      },
-                    }
-              }
-              className="h-[470px] relative"
+              className={`
+                w-full
+                max-w-[360px]
+                min-w-0
+                min-h-[430px]
+                ${
+                  isLastTabletCard
+                    ? "md:col-span-2 md:justify-self-center xl:col-span-1"
+                    : ""
+                }
+              `}
             >
-              {/* Floating number */}
-              <span className="
-                absolute -top-3 right-5
-                z-20
-                text-[0.6rem]
-                tracking-[0.2em]
-                text-white/30
-                pointer-events-none
-              ">
-                0{index + 1}
-              </span>
-
               <InfoCard
                 title={item.title}
                 footerHeader={item.footerHeader}
@@ -200,7 +209,7 @@ export function InfoSection() {
         flex items-center
         justify-center
         gap-3 sm:gap-5
-        mt-10 sm:mt-14
+        mt-9 sm:mt-12
       ">
 
         <div className="
@@ -212,10 +221,7 @@ export function InfoSection() {
 
         <Sparkles
           size={12}
-          className="
-            text-[var(--primary)]
-            animate-pulse
-          "
+          className="text-[var(--primary)]"
         />
 
         <p className="
@@ -230,10 +236,7 @@ export function InfoSection() {
 
         <Sparkles
           size={12}
-          className="
-            text-[var(--primary)]
-            animate-pulse
-          "
+          className="text-[var(--primary)]"
         />
 
         <div className="

@@ -27,46 +27,104 @@ export function InfoCard({
   const Sticker = stickers[sticker];
 
   return (
-    <div className="grid h-full grid-rows-[auto_minmax(0,1fr)_115px] glass rounded-lg px-4 py-5">
+    <div className="
+      grid
+      h-full min-h-[430px]
+      grid-rows-[auto_minmax(0,1fr)_auto]
+      glass
+      rounded-xl
+      w-full
+      px-4 sm:px-5
+      py-5
+    ">
 
       {/* Header */}
       <div
-        className="w-full flex justify-between"
+        className="
+          flex items-center
+          justify-between
+          gap-3
+        "
         style={{ color }}
       >
-        <p className="text-[0.6rem] pb-3 uppercase">
+        <p className="
+          text-[0.65rem]
+          uppercase
+          tracking-wide
+        ">
           {title}
         </p>
 
-        <Sticker size={13} />
+        <Sticker
+          size={14}
+          strokeWidth={1.7}
+          className="shrink-0"
+        />
       </div>
 
-      {/* Main content */}
-      <div className="min-h-0 flex flex-col">
-        <hr className="w-full border-white/10 my-2 mb-4 shrink-0" />
+      {/* Main */}
+      <div className="
+        flex flex-col
+        min-h-0
+      ">
+        <hr className="
+          border-white/10
+          w-full
+          my-3
+          shrink-0
+        " />
 
-        <div className="w-full flex-1 min-h-0">
+        <div className="
+          flex-1
+          min-h-0
+          min-w-0
+          w-full
+        ">
           {children}
         </div>
       </div>
 
       {/* Footer */}
-      <div className="min-h-0 flex flex-col">
-        <hr className="w-full border-white/10 shrink-0" />
+      <div className="
+        flex flex-col
+        min-w-0
+        pt-3
+        border-t border-white/10
+      ">
 
-        <div className="flex items-center w-full gap-4 py-2 mt-4">
-          <span style={{ color }}>
-            <Sticker size={18} />
+        <div className="
+          flex items-center
+          gap-3
+          pb-2
+        ">
+          <span
+            className="shrink-0"
+            style={{ color }}
+          >
+            <Sticker
+              size={19}
+              strokeWidth={1.8}
+            />
           </span>
 
-          <h2 className="w-full text-md font-medium text-left">
+          <h2 className="
+            text-sm sm:text-base
+            font-medium
+            leading-snug
+          ">
             {footerHeader}
           </h2>
         </div>
 
-        <p className="text-xs px-8 text-[var(--muted-foreground)] tracking-wide">
+        <p className="
+          pl-8
+          text-xs
+          leading-relaxed
+          text-[var(--muted-foreground)]
+        ">
           {footerText}
         </p>
+
       </div>
     </div>
   );

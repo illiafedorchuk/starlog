@@ -79,7 +79,7 @@ export function WelcomeSection() {
 
         <motion.p
           variants={revealItem}
-          className="mt-8 max-w-m text-balance text-lg leading-relaxed text-white/70 md:text-xl"
+          className="mt-8 max-w-m text-balance text-lg leading-relaxed text-white/70 md:text-s"
         >
           Write short notes. AI senses the mood and the theme—and lights them
           up in your own personal sky.
@@ -89,7 +89,7 @@ export function WelcomeSection() {
         <motion.div variants={revealItem} className="mt-12">
           <a
             href={START_HREF}
-            className="group inline-flex items-center gap-3 rounded-full bg-[var(--primary)] px-9 py-4 text-lg font-medium text-black transition-[transform,box-shadow] duration-300 hover:shadow-[0_0_40px_var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-safe:hover:scale-[1.04] motion-safe:active:scale-95"
+            className="group inline-flex items-center gap-3 rounded-full bg-[var(--primary)] px-6 py-3 text-m font-medium text-black transition-[transform,box-shadow] duration-300 hover:shadow-[0_0_40px_var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-safe:hover:scale-[1.04] motion-safe:active:scale-95"
           >
             Start now
             <svg

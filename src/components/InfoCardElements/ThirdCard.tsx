@@ -1,24 +1,38 @@
-import { Feather } from "lucide-react";
 
 export default function ThirdCard() {
   return (
-    <div className="w-full h-full min-h-0 flex flex-col overflow-hidden">
-      {/* Header */}
-      <div className="flex justify-between shrink-0 text-[var(--muted-foreground)]">
-        <span className="text-[0.55rem] uppercase">YOUR PERSONAL SKY</span>
-        <Feather size={12} />
-      </div>
+    <div className="
+      w-full min-w-0
+      h-full min-h-0
+      flex flex-col
+      overflow-hidden
+    ">
 
       {/* Constellation */}
-      <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+      <div className="
+        flex-1 min-h-[180px]
+        flex items-center justify-center
+        overflow-hidden
+        py-2
+      ">
         <svg
           viewBox="0 0 320 190"
           role="img"
-          aria-label="A new memory star connecting to the Growth constellation"
+          aria-label="
+            A new memory star connecting
+            to the Growth constellation
+          "
           preserveAspectRatio="xMidYMid meet"
-          className="w-full h-full max-h-[240px] md:max-h-[220px] lg:max-h-[220px]" 
+          className="
+            block
+            w-full
+            h-auto
+            max-w-[320px]
+            max-h-[220px]
+          "
         >
-          {/* Background scattered faint stars */}
+
+          {/* Background stars */}
           <g className="steps-distant-stars">
             {[
               [20, 30],
@@ -31,16 +45,26 @@ export default function ThirdCard() {
               [302, 82],
               [117, 150],
             ].map(([x, y], i) => (
-              <circle key={i} cx={x} cy={y} r="1" />
+              <circle
+                key={i}
+                cx={x}
+                cy={y}
+                r="1"
+              />
             ))}
           </g>
 
-          {/* Constellation connection lines */}
+          {/* Connection lines */}
           <g className="steps-star-lines">
-            <path d="M32 121 100 83 165 113 228 54 286 91 M100 83 129 35 M165 113 210 152" />
+            <path d="
+              M32 121 100 83 165 113
+              228 54 286 91
+              M100 83 129 35
+              M165 113 210 152
+            " />
           </g>
 
-          {/* Fixed constellation stars */}
+          {/* Existing stars */}
           {[
             [32, 121],
             [100, 83],
@@ -58,20 +82,46 @@ export default function ThirdCard() {
             />
           ))}
 
-          {/* New memory star */}
+          {/* New memory */}
           <g className="steps-new-star">
-            <circle cx="228" cy="54" r="21" className="steps-star-ring" />
+            <circle
+              cx="228"
+              cy="54"
+              r="21"
+              className="steps-star-ring"
+            />
+
             <circle cx="228" cy="54" r="4" />
-            <path d="M228 41v26m-13-13h26" />
+
+            <path d="
+              M228 41v26
+              m-13-13h26
+            " />
           </g>
+
         </svg>
       </div>
 
-      {/* Footer */}
-      <div className="flex items-center justify-between shrink-0 text-[var(--muted-foreground)] text-[0.55rem]">
+      {/* Constellation footer */}
+      <div className="
+        flex items-center
+        justify-between
+        gap-2
+        pt-3
+        border-t border-white/10
+        text-[0.6rem]
+        text-[var(--muted-foreground)]
+      ">
         <span>Growth constellation</span>
-        <span className="text-[var(--primary)]">+1 memory</span>
+
+        <span className="
+          shrink-0
+          text-[var(--primary)]
+        ">
+          +1 memory
+        </span>
       </div>
+
     </div>
   );
 }

@@ -71,7 +71,7 @@ export default function AuthForm({
         <h2 className="font-display text-3xl font-medium text-white">
           {isRegister ? "Create account" : "Welcome back"}
         </h2>
-        
+
       </div>
 
       {/* Tabs */}
@@ -82,13 +82,13 @@ export default function AuthForm({
             type="button"
             onClick={() => changeMode(item)}
             aria-pressed={mode === item}
-            className={`rounded-lg py-2 text-sm transition-all duration-300 ${
+            className={`rounded-lg py-1 text-sm transition-all duration-300 ${
               mode === item
                 ? "bg-white/10 text-white shadow-lg"
                 : "text-white/45 hover:text-white"
             }`}
           >
-            {item === "login" ? "Увійти" : "Реєстрація"}
+            {item === "login" ? "Sign In" : "Sign Up"}
           </button>
         ))}
       </div>
@@ -133,7 +133,7 @@ export default function AuthForm({
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+        <form onSubmit={handleSubmit} className="space-y-2" noValidate>
           <div>
             <label htmlFor="auth-email" className="auth-label">
               Email address
@@ -201,7 +201,7 @@ export default function AuthForm({
             <div className="flex justify-end">
               <button
                 type="button"
-                className="text-xs text-[#64d2ce] transition-colors hover:text-[#a1f1e9]"
+                className="text-xs text-[#64d2ce] transition-colors hover:text-[#a1f1e9] pr-2"
               >
                 Forgot password?
               </button>

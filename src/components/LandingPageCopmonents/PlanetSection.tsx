@@ -68,7 +68,7 @@ export function PlanetSection() {
   return (
     <section
       ref={ref}
-      className="relative flex min-h-screen items-center overflow-x-clip bg-transparent px-6 md:px-16 lg:px-36 mb-20"
+      className="relative flex min-h-screen items-center overflow-x-clip bg-transparent px-6 md:px-16 lg:px-40  mb-20"
     >
       {/* Planet */}
       <div
@@ -83,9 +83,9 @@ export function PlanetSection() {
           <motion.img
             src={planet}
             alt=""
-            width={1024}
+            width={10124}
             height={1024}
-            className="h-full w-full scale-105 select-none blur-2xl"
+            className="h-full w-full select-none blur-3xl"
             style={{ y: planetY, rotate: planetRotate }}
           />
         </div>

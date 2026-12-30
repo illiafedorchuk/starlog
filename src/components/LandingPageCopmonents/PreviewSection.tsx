@@ -171,7 +171,7 @@ export function PreviewPage() {
   return (
     <section
       aria-labelledby={headingId}
-      className="relative px-6 py-24 md:px-16 md:py-32"
+      className="relative px-6 pb-10 md:px-16"
     >
       <motion.div
         className="mx-auto flex w-full max-w-5xl flex-col items-center text-center"
