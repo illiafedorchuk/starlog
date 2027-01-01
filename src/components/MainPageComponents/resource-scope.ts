@@ -12,4 +12,4 @@ export class ResourceScope {
     this.resources.clear();
   }
 }
-git commit -m "redesign: redesign scene in main page"    
+
