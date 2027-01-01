@@ -1,19 +1,14 @@
 import { memo, useId, useMemo, useState, type CSSProperties } from "react";
-import { cardData } from "../../assets/CardData"; 
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
   type Variants,
 } from "framer-motion";
-import { MOODS, type Entry, type Mood } from "../../types";
+import { MOODS, type Mood } from "../../types";
 import { revealContainer, revealItem } from "../../lib/motion";
 import { MOOD_COLOR, countByMood, toStar, type Star } from "../../lib/sky";
 import { mockEntries } from "../../assets/mock";
-
-type PreviewPageProps = {
-  entries: Entry[];
-};
 
 /* ---------- Motion ---------- */
 
