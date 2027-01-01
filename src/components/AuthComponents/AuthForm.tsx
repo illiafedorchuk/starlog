@@ -1,16 +1,18 @@
-
 import "../../styles/auth.css";
 import "../../styles/auth-animations.css";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 type AuthMode = "login" | "register";
+
+type AuthFields = { email: string; password: string; confirmPassword: string };
 
 interface AuthFormProps {
   onSubmit?: (data: {
     email: string;
     password: string;
     mode: AuthMode;
-  }) => void;
+  }) => void | Promise<void>;
   onGoogleAuth?: () => void;
   onAppleAuth?: () => void;
   className?: string;
@@ -23,43 +25,33 @@ export default function AuthForm({
   className = "",
 }: AuthFormProps) {
   const [mode, setMode] = useState<AuthMode>("login");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
-
   const isRegister = mode === "register";
+  const {
+    register, handleSubmit, getValues, resetField, clearErrors, setError,
+    formState: { errors, isSubmitting },
+  } = useForm<AuthFields>({
+    defaultValues: { email: "", password: "", confirmPassword: "" },
+    mode: "onTouched",
+    reValidateMode: "onChange",
+    shouldUnregister: true,
+  });
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError("");
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("Введіть коректну електронну пошту.");
-      return;
+  const submit = handleSubmit(async ({ email, password }) => {
+    try {
+      await onSubmit?.({ email: email.trim(), password, mode });
+    } catch {
+      setError("root.server", { type: "server", message: "Не вдалося увійти. Спробуйте ще раз." });
     }
-
-    if (password.length < 8) {
-      setError("Пароль повинен містити мінімум 8 символів.");
-      return;
-    }
-
-    if (isRegister && password !== confirmPassword) {
-      setError("Паролі не збігаються.");
-      return;
-    }
-
-    onSubmit?.({ email, password, mode });
-  };
+  });
 
   const changeMode = (nextMode: AuthMode) => {
     if (nextMode === mode) return;
-
+    resetField("password");
+    resetField("confirmPassword");
+    clearErrors();
+    setShowPassword(false);
     setMode(nextMode);
-    setError("");
-    setPassword("");
-    setConfirmPassword("");
   };
 
   return (
@@ -81,8 +73,9 @@ export default function AuthForm({
             key={item}
             type="button"
             onClick={() => changeMode(item)}
+            disabled={isSubmitting}
             aria-pressed={mode === item}
-            className={`rounded-lg py-1 text-sm transition-all duration-300 ${
+            className={`rounded-lg py-1 text-xs transition-all duration-300 ${
               mode === item
                 ? "bg-white/10 text-white shadow-lg"
                 : "text-white/45 hover:text-white"
@@ -124,7 +117,7 @@ export default function AuthForm({
         </div>
 
         {/* Divider */}
-        <div className="my-6 flex items-center gap-3">
+        <div className="my-4 flex items-center gap-3">
           <div className="h-px flex-1 bg-white/10" />
           <span className="text-[10px] tracking-widest text-white/35">
             OR
@@ -133,7 +126,7 @@ export default function AuthForm({
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-2" noValidate>
+        <form onSubmit={submit} className="space-y-2" noValidate>
           <div>
             <label htmlFor="auth-email" className="auth-label">
               Email address
@@ -143,18 +136,23 @@ export default function AuthForm({
               type="email"
               autoComplete="email"
               required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              {...register("email", {
+                setValueAs: (value: string) => value.trim(),
+                required: "Введіть електронну пошту.",
+                pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Введіть коректну електронну пошту." },
+              })}
+              aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? "auth-email-error" : undefined}
               placeholder="name@example.com"
               className="auth-input"
             />
+            {errors.email && <p id="auth-email-error" role="alert" className="text-xs text-red-300">{errors.email.message}</p>}
           </div>
 
           <div>
             <label htmlFor="auth-password" className="auth-label">
               Password
             </label>
-
             <div className="relative">
               <input
                 id="auth-password"
@@ -162,21 +160,28 @@ export default function AuthForm({
                 autoComplete={isRegister ? "new-password" : "current-password"}
                 required
                 minLength={8}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                {...register("password", {
+                  required: "Введіть пароль.",
+                  minLength: { value: 8, message: "Пароль повинен містити мінімум 8 символів." },
+                  deps: isRegister ? ["confirmPassword"] : [],
+                })}
+                aria-invalid={!!errors.password}
+                aria-describedby={errors.password ? "auth-password-error" : undefined}
                 placeholder="Enter your password"
                 className="auth-input pr-16"
               />
 
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() => setShowPassword(v => !v)}
+                aria-pressed={showPassword}
                 aria-label={showPassword ? "Приховати пароль" : "Показати пароль"}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-white/40 hover:text-[#64d2ce]"
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
             </div>
+            {errors.password && <p id="auth-password-error" role="alert" className="text-xs text-red-300">{errors.password.message}</p>}
           </div>
 
           {isRegister && (
@@ -189,11 +194,16 @@ export default function AuthForm({
                 type={showPassword ? "text" : "password"}
                 autoComplete="new-password"
                 required
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
+                {...register("confirmPassword", {
+                  required: "Підтвердьте пароль.",
+                  validate: value => value === getValues("password") || "Паролі не збігаються.",
+                })}
+                aria-invalid={!!errors.confirmPassword}
+                aria-describedby={errors.confirmPassword ? "auth-confirm-error" : undefined}
                 placeholder="Repeat your password"
                 className="auth-input"
               />
+              {errors.confirmPassword && <p id="auth-confirm-error" role="alert" className="text-xs text-red-300">{errors.confirmPassword.message}</p>}
             </div>
           )}
 
@@ -208,13 +218,11 @@ export default function AuthForm({
             </div>
           )}
 
-          {error && (
-            <p role="alert" className="text-xs text-red-300">
-              {error}
-            </p>
+          {errors.root?.server && (
+            <p role="alert" className="text-xs text-red-300">{errors.root.server.message}</p>
           )}
 
-          <button type="submit" className="auth-submit">
+          <button type="submit" className="auth-submit mt-5" disabled={isSubmitting} aria-busy={isSubmitting}>
             {isRegister ? "Create account" : "Enter your universe"}
             <span aria-hidden="true">→</span>
           </button>
